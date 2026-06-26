@@ -1,0 +1,158 @@
+
+{
+  "entities": {
+    "LodgeInfo": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LodgeInfo",
+      "type": "object",
+      "description": "Represents general information about the lodge, accessible to guests.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Lodge Info entity."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL for the lodge's logo."
+        },
+        "breakfastHours": {
+          "type": "string",
+          "description": "Breakfast serving hours."
+        },
+        "breakfastLocation": {
+          "type": "string",
+          "description": "Breakfast location within the lodge."
+        },
+        "wifiName": {
+          "type": "string",
+          "description": "WiFi network name."
+        },
+        "wifiPassword": {
+          "type": "string",
+          "description": "WiFi password for guest access."
+        },
+        "mainDoorAccessCode": {
+          "type": "string",
+          "description": "Access code or password for the main door."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "description": "Represents a single stop or point of interest in a city tour."
+        },
+        "welcomeMessage": {
+          "type": "string",
+          "description": "Welcome message for the guests, customizable based on weather and other conditions."
+        },
+        "regulation": {
+          "type": "string",
+          "description": "The internal regulations of the lodge."
+        }
+      },
+      "required": [
+        "id",
+        "logoUrl",
+        "breakfastHours",
+        "breakfastLocation",
+        "wifiName",
+        "wifiPassword",
+        "mainDoorAccessCode",
+        "whatsappNumber",
+        "welcomeMessage",
+        "regulation"
+      ]
+    },
+    "ServiceCategory": {
+      "title": "Service Category",
+      "description": "A category for useful services, e.g., 'Pharmacies', 'Restaurants'.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the category."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "ServiceItem": {
+      "title": "Service Item",
+      "description": "A specific service item with contact details.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the service or establishment."
+        },
+        "address": {
+          "type": "string",
+          "description": "The address of the service."
+        },
+        "phone": {
+          "type": "string",
+          "description": "The contact phone number for the service."
+        },
+        "website": {
+          "type": "string",
+          "description": "The website URL for the service."
+        }
+      },
+      "required": [
+        "name",
+        "address",
+        "phone"
+      ]
+    },
+    "MinibarItem": {
+      "title": "Minibar Item",
+      "description": "An item available in the minibar.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the minibar item."
+        },
+        "price": {
+          "type": "string",
+          "description": "The price of the item, formatted as a string (e.g., 'R$ 10,00')."
+        }
+      },
+      "required": [
+        "name",
+        "price"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "/lodge_info/main": {
+      "schema": {
+        "$ref": "#/backend/entities/LodgeInfo"
+      },
+      "description": "Stores general information about the lodge. A single document simplifies fetching and editing."
+    },
+    "/service_categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/backend/entities/ServiceCategory"
+      },
+      "description": "Collection of service categories."
+    },
+    "/service_categories/{categoryId}/items/{itemId}": {
+      "schema": {
+        "$ref": "#/backend/entities/ServiceItem"
+      },
+      "description": "Sub-collection for service items within a category."
+    },
+    "/minibar_items/{itemId}": {
+      "schema": {
+        "$ref": "#/backend/entities/MinibarItem"
+      },
+      "description": "Collection of items available in the minibar."
+    }
+  }
+}
